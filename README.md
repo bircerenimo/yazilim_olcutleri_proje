@@ -126,8 +126,8 @@ Java kaynak kodu ──► söz dizimi ağacı ──► sınıf metrikleri ─�
 **Kurulum**
 
 ```bash
-git clone https://github.com/bircerenimo/yaz-l-m_olcutleri_proje.git
-cd yaz-l-m_olcutleri_proje
+git clone https://github.com/bircerenimo/yazilim_olcutleri_proje.git
+cd yazilim_olcutleri_proje
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
