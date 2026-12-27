@@ -81,7 +81,7 @@ def quality_attributes():
     ax.axhline(0, color=INK2, linewidth=0.6)
     ax.set_xticks(list(x))
     ax.set_xticklabels(versions, rotation=0, fontsize=6.5)
-    ax.set_ylabel("Normalize değer", fontsize=7, color=INK)
+    ax.set_ylabel("Nitelik değeri", fontsize=7, color=INK)
     style(ax)
     ax.yaxis.set_major_formatter(TR_TICKS)
     mark_v1(ax, versions)

@@ -144,7 +144,9 @@ def crosscheck():
         else:
             ag = [float(r["agreement_pct"]) for r in sel]
             agree = f"{num(min(ag), 1)}--{num(max(ag), 1)}"
-        lines.append(f"{label} & {agree} & {num(min(sp), 2)}--{num(max(sp), 2)} \\\\")
+        lo, hi = num(min(sp), 2), num(max(sp), 2)
+        rho = lo if lo == hi else f"{lo}--{hi}"
+        lines.append(f"{label} & {agree} & {rho} \\\\")
     matched = [int(r["matched"]) for r in rows if r["metric"] == "NOM"]
     ours = [int(r["ours_types"]) for r in rows if r["metric"] == "NOM"]
     body = "\n".join([
@@ -161,8 +163,9 @@ def crosscheck():
         *lines,
         r"\hline",
         r"\end{tabular}",
-        rf"\\[2pt]\parbox{{\columnwidth}}{{\scriptsize Eşleşen tür sayısı: {min(matched)}--{max(matched)} "
-        rf"(çıkarıcının bulduğu türlerin \%{num(math.floor(1000 * min(m / o for m, o in zip(matched, ours))) / 10, 1)} ve üzeri).}}",
+        r"\\[2pt]\parbox{\columnwidth}{\scriptsize Aralıklar yedi sürümdeki en düşük ve en yüksek değerlerdir. "
+        rf"Eşleşen tür sayısı: {min(matched)}--{max(matched)} (her sürümde çıkarıcının bulduğu türlerin en az "
+        rf"\%{math.floor(100 * min(m / o for m, o in zip(matched, ours)))}'si).}}",
         r"\end{table}",
         "",
     ])

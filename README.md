@@ -102,7 +102,7 @@ Java kaynak kodu ──► söz dizimi ağacı ──► sınıf metrikleri ─�
 1. Her sürümün kaynak kodu resmî GitHub deposundaki sürüm etiketinden indirilir.
 2. `qmood/javaparse.py` Java dosyalarını tree-sitter ile ayrıştırıp tür, alan, metot ve kalıtım bilgisini çıkarır.
 3. `qmood/metrics.py` on bir metriği sınıf düzeyinde hesaplar ve sürüm düzeyine taşır.
-4. `qmood/model.py` değerleri normalize eder, altı niteliği ve TQI'yi hesaplar, TQI değişimini özelliklerin katkılarına ayırır.
+4. `qmood/model.py` değerleri normalize eder, altı niteliği ve TQI'yı hesaplar, TQI değişimini özelliklerin katkılarına ayırır.
 5. Aynı kod bağımsız [CK](https://github.com/mauricioaniche/ck) aracıyla da ölçülür ve ortak sayımlar karşılaştırılır.
 6. Tablolar ve grafikler sonuç dosyalarından üretilir.
 
@@ -150,11 +150,11 @@ JAVA=/yol/bin/java ./scripts/run_all.sh
 |---|---|---|
 | 1 | `fetch_versions.sh` | Yedi sürümü indirir, incelenen iki modülün üretim kodunu açar |
 | 2 | `fetch_tools.sh` | CK 0.7.0 aracını Maven Central'dan indirir, SHA-1 özetini doğrular |
-| 3 | `run_ck.sh` | CK'yı yedi sürümde çalıştırır |
+| 3 | `run_ck.sh` | CK'yi yedi sürümde çalıştırır |
 | 4 | `unittest` | Birim testlerini çalıştırır |
-| 5 | `run_pipeline.py` | Metrikleri, kalite niteliklerini ve TQI'yi hesaplar |
+| 5 | `run_pipeline.py` | Metrikleri, kalite niteliklerini ve TQI'yı hesaplar |
 | 6 | `audit_outputs.py` | Kaydedilen tablolardaki hesapları ayrı bir kodla yeniden yapıp karşılaştırır |
-| 7 | `crosscheck.py` | Çıkarıcının ve CK'nın ortak ölçümlerini karşılaştırır |
+| 7 | `crosscheck.py` | Çıkarıcının ve CK'nin ortak ölçümlerini karşılaştırır |
 | 8 | `make_figures.py`, `make_tables.py` | Grafikleri ve LaTeX tablolarını üretir |
 
 ## Testler ve doğrulama
@@ -166,7 +166,7 @@ JAVA=/yol/bin/java ./scripts/run_all.sh
 | Dosya | Test | Kapsam |
 |---|---:|---|
 | `tests/test_metrics.py` | 16 | Değerleri elle hesaplanmış küçük Java örneklerinde ayrıştırma ve metrikler |
-| `tests/test_model.py` | 8 | Ağırlıklar, normalizasyon ve TQI'nin katkılara ayrılması |
+| `tests/test_model.py` | 8 | Ağırlıklar, normalizasyon ve TQI'nın katkılara ayrılması |
 | `tests/test_regressions.py` | 11 | Aşırı yükleme, generic kalıtım, erişim düzeyi, record bileşenleri ve import çözümlemesi |
 
 Testlere ek olarak iki kontrol yapılır:
@@ -240,7 +240,7 @@ DSC ve NOH'nin sabit tutulduğu satır bir duyarlılık hesabıdır. Diğer metr
 | `results/crosscheck.csv` | Çıkarıcı ve CK arasındaki uyum oranları |
 | `results/crosscheck_mismatches.csv` | İki aracın farklı saydığı türler |
 | `data/metrics/ours/<sürüm>.csv` | Çıkarıcının sınıf düzeyi ölçümleri |
-| `data/metrics/ck/<sürüm>/class.csv` | CK'nın sınıf düzeyi ölçümleri |
+| `data/metrics/ck/<sürüm>/class.csv` | CK'nin sınıf düzeyi ölçümleri |
 
 İndirilen kaynak kod (`data/raw/`) ve araçlar (`tools/`) depoya eklenmez.
 
@@ -248,7 +248,7 @@ DSC ve NOH'nin sabit tutulduğu satır bir duyarlılık hesabıdır. Diğer metr
 
 - Ölçüm iki çekirdek modülle sınırlıdır; entegrasyon modüllerine genellenemez.
 - Çıkarıcı tam bir Java derleyicisi değildir. Karmaşık generic yapıların, dış kütüphane türlerinin çözümü sınırlıdır.
-- CAM, parametre türlerini generic argümanları ve paket adı olmadan karşılaştırır. Record ve enum türlerinin örtük metotları, kaynakta yazılmadıkça sayılmaz.
+- CAM, parametre türlerini generic argümanları ve paket adı olmadan karşılaştırır; parametresiz metotlar da metot sayısına girer. Record ve enum türlerinin örtük metotları, kaynakta yazılmadıkça sayılmaz.
 - Yalnızca kaynakta yazılı üyeler sayılır; Lombok'un derleme sırasında ürettiği üyeler ölçüme girmez. Bu durum esas olarak 27 dosyasında Lombok kullanılan 0.31.0 sürümünü ilgilendirir (0.24.0'da 2 dosya, 0.36.2 ve sonrasında yok).
 - QMOOD ağırlıkları LangChain4j için ayrıca kalibre edilmedi. Kalite nitelikleri ve TQI, normalizasyon tabanı olarak seçilen 0.24.0 sürümüne duyarlıdır.
 - Bakım çabası, hata sayısı ve geliştiricilerin kodu anlama başarısı ölçülmedi.
