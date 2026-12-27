@@ -1,0 +1,11 @@
+# İndirilen kaynak kodu ve araçlar (betikler yeniden indirir)
+data/raw/
+tools/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# İşletim sistemi
+.DS_Store

@@ -1,0 +1,3 @@
+# CK 0.7.0'ın ayrıştıramadığı dosyalar (sürüm<boşluk>src altındaki yol).
+# Bu dosyalar yalnızca CK çapraz kontrolünden çıkarılır; QMOOD ölçümü tüm dosyalarla yapılır.
+1.24.0 langchain4j-core/java/dev/langchain4j/internal/DecisionModelInputUtils.java
